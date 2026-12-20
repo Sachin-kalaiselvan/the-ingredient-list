@@ -4,31 +4,27 @@ import { Button } from "@/components/ui/button";
 import tilLogo from "@/assets/til-logo.png";
 
 const CAL = "https://cal.com/threxa/threxa-free-audit";
-const WA  = "https://wa.me/917483992418?text=Hi%20Sachin%2C%20I%27d%20like%20to%20apply%20for%20the%20Threxa%20POC%20offer.";
+const WA = "https://wa.me/917483992418?text=Hi%20Sachin%2C%20can%20we%20review%20one%20workflow%3F";
 
 const workflows = [
-  { name: "Order → Tally invoice", desc: "Every Shopify order creates a Tally invoice automatically. No manual data entry.", time: "3 seconds" },
-  { name: "WhatsApp order confirmation", desc: "Customer gets a WhatsApp message the moment their order is confirmed. No team action needed.", time: "Instant" },
-  { name: "Cart abandonment recovery", desc: "3-message WhatsApp sequence fires automatically when a cart is abandoned. Recovers 5–8% of lost revenue.", time: "60 min delay" },
-  { name: "Shiprocket label + tracking", desc: "Shiprocket label generated and tracking link sent to customer automatically on dispatch.", time: "On dispatch" },
-  { name: "Review request", desc: "3 days after delivery, a personalised review request goes out via WhatsApp. No manual follow-up.", time: "3 days post-delivery" },
-  { name: "COD order confirmation", desc: "COD orders get a WhatsApp confirmation call/message before dispatch. Reduces RTO significantly.", time: "On order" },
+  { name: "Sales vouchers", desc: "Follow an approved invoice into TallyPrime and check how retries should be handled.", time: "Tally" },
+  { name: "Paper availability", desc: "Check how much paper a sample box order needs before releasing a work order.", time: "ERP" },
+  { name: "Dispatch quantities", desc: "See how quality checks change the quantity available for dispatch.", time: "ERP" },
+  { name: "Sales handovers", desc: "Assign a new enquiry to a rep and agree on the next action.", time: "CRM" },
+  { name: "Follow-ups", desc: "Review overdue tasks and upcoming deadlines by owner.", time: "CRM" },
+  { name: "Other integrations", desc: "Identify the systems, access and testing a custom connection would require.", time: "Custom" },
 ];
-
 const steps = [
-  { n: "01", title: "Book a free 20-minute call", body: "Tell us your current stack — Shopify, Tally, WhatsApp, Shiprocket — and which part of your operations is burning the most time." },
-  { n: "02", title: "We map your first workflow", body: "Within 48 hours, you receive a visual map of exactly what Threxa will automate for your brand — specific to your stack, your order volume, and your team." },
-  { n: "03", title: "We build it. You watch it run.", body: "We build and deploy your first workflow in 5 working days. You see it run on real orders before you pay a single rupee." },
-  { n: "04", title: "Pay only when it works", body: "After 30 days of the workflow running successfully, you decide whether to continue. If you don't see value, you pay nothing. No contracts, no pressure." },
+  { n: "01", title: "Book a free 20-minute call", body: "Choose one task and tell us how you handle it today." },
+  { n: "02", title: "Review the handover", body: "Use a fictional example to show where work changes hands. Keep private records out of the call." },
+  { n: "03", title: "Review a written quote", body: "If there is a fit, we separate setup, recurring service, taxes and any additional work." },
+  { n: "04", title: "Decide whether to proceed", body: "Paid work starts only after you approve the scope, payment milestones and acceptance criteria." },
 ];
-
 const faqs = [
-  { q: "What counts as 'working'?", a: "The workflow processes your actual orders automatically without you or your team doing anything manually. If it runs correctly on real orders for 30 days, it's working." },
-  { q: "Which workflow do I get for free?", a: "You choose. The most popular first workflow is Shopify → Tally invoice automation, but we build whatever your biggest manual ops pain is — WhatsApp confirmations, cart recovery, Shiprocket automation." },
-  { q: "What happens after 30 days?", a: "You move to the Launch plan (₹15,000/mo) which includes 3 workflows, monitoring, maintenance, and failure alerts. Or you add more workflows à la carte. No obligation to continue." },
-  { q: "How many POC slots do you take per month?", a: "Three. This is not artificial scarcity — building and deploying a custom workflow properly takes focused time, and we don't cut corners." },
-  { q: "Do I need a developer?", a: "No. We build and manage everything. You give us read access to your Shopify store and we handle the rest. Your team does nothing technical." },
-  { q: "What stack do you support?", a: "Shopify, Tally, WhatsApp Business API, Shiprocket, Razorpay, Google Sheets, and most tools your D2C brand already uses. If you're unsure, ask on the call." },
+  { q: "What is free?", a: "The initial review is free. Implementation, pilots and ongoing service are paid and quoted separately." },
+  { q: "What does implementation cost?", a: "Setup depends on the product and scope. See the product pages for current pricing in rupees before GST." },
+  { q: "When do we pay?", a: "Your written quote sets the payment milestones and when recurring service begins. Booking this call creates no payment obligation." },
+  { q: "Is there a fixed launch date?", a: "We agree on timing after reviewing data, access, integrations and testing." },
 ];
 
 const FreeAudit = () => {
@@ -54,14 +50,14 @@ const FreeAudit = () => {
         <div className="relative mx-auto max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 text-xs font-medium text-muted-foreground mb-8 backdrop-blur-xl">
             <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-            3 POC slots available this month
+            Free 20-minute consultation
           </div>
           <h1 className="font-brand text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-            Your first workflow,{" "}
-            <span className="bg-gradient-to-r from-primary to-orange-500 bg-clip-text text-transparent">built free.</span>
+            One workflow,{" "}
+            <span className="bg-gradient-to-r from-primary to-orange-500 bg-clip-text text-transparent">reviewed together.</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-8 max-w-2xl mx-auto mb-10">
-            We build one automation workflow for your D2C brand at no cost. You watch it run on real orders for 30 days. Pay only when you've seen it work.
+            Bring one task you want to improve. The call is free. You decide whether to proceed with a paid pilot after reviewing the quote.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button asChild variant="brand" size="lg" className="rounded-full px-8">
@@ -75,7 +71,7 @@ const FreeAudit = () => {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> No credit card</span>
             <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> No contract</span>
-            <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> Pay only when it works</span>
+            <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> No automatic enrolment</span>
           </div>
         </div>
       </section>
@@ -84,9 +80,9 @@ const FreeAudit = () => {
       <section className="px-6 py-20 lg:px-10 border-t border-border">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">What gets built</p>
-            <h2 className="font-brand text-3xl sm:text-4xl font-extrabold">Choose your first workflow.</h2>
-            <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Pick the one that saves the most time today. We build it, deploy it, and monitor it — completely done for you.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">What we can review</p>
+            <h2 className="font-brand text-3xl sm:text-4xl font-extrabold">Choose a starting point.</h2>
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Compare product pricing before you book. <a className="underline" href="https://threxa.theingredientlist.co/erp#pricing">ERP</a> · <a className="underline" href="https://threxa.theingredientlist.co/#pricing">Tally</a> · <a className="underline" href="https://threxa.theingredientlist.co/crm#pricing">CRM</a></p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {workflows.map((w) => (
@@ -109,7 +105,7 @@ const FreeAudit = () => {
         <div className="mx-auto max-w-4xl">
           <div className="mb-16 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">The process</p>
-            <h2 className="font-brand text-3xl sm:text-4xl font-extrabold">How the POC works.</h2>
+            <h2 className="font-brand text-3xl sm:text-4xl font-extrabold">From review to quote</h2>
           </div>
           <div className="space-y-6">
             {steps.map((s, i) => (
@@ -132,9 +128,9 @@ const FreeAudit = () => {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-6 sm:grid-cols-3">
             {[
-              { icon: Clock, title: "5 working days to build", body: "Your first workflow is live in 5 business days from our first call. Not weeks. Not months." },
-              { icon: Shield, title: "Pay only when it works", body: "30 days of real-order processing. If the automation doesn't run correctly, you owe nothing." },
-              { icon: Star, title: "Managed forever after", body: "We monitor, maintain, and fix every workflow. If something breaks, we fix it before you notice." },
+              { icon: Clock, title: "Timing", body: "Agree on a rollout schedule before starting." },
+              { icon: Shield, title: "Acceptance", body: "Define what the pilot must demonstrate." },
+              { icon: Star, title: "Support", body: "Confirm support hours and recurring fees in writing." },
             ].map(({ icon: Icon, title, body }) => (
               <div key={title} className="rounded-2xl border border-border/50 bg-card/50 p-8 text-center hover:border-primary/40 transition-all">
                 <div className="mx-auto mb-4 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"><Icon className="h-5 w-5 text-primary" /></div>
@@ -171,8 +167,8 @@ const FreeAudit = () => {
       {/* Final CTA */}
       <section className="px-6 py-24 lg:px-10 border-t border-border text-center">
         <div className="mx-auto max-w-2xl">
-          <h2 className="font-brand text-3xl sm:text-4xl font-extrabold mb-6">3 slots left this month.</h2>
-          <p className="text-muted-foreground mb-10 text-lg">A 20-minute call to show you exactly what gets automated. No pitch. Just the work.</p>
+          <h2 className="font-brand text-3xl sm:text-4xl font-extrabold mb-6">Which task takes the most time?</h2>
+          <p className="text-muted-foreground mb-10 text-lg">Start with a free review. Any implementation is quoted separately.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button asChild variant="brand" size="lg" className="rounded-full px-8">
               <a href={CAL} target="_blank" rel="noreferrer">Book the free call <ArrowRight className="ml-2 h-4 w-4" /></a>
