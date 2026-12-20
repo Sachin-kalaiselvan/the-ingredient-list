@@ -1,3 +1,4 @@
+import { submitAuditRequest } from "@/lib/audit-request";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Sparkles, Layers, Palette, Code2, Play,
@@ -296,7 +297,7 @@ const Index = () => {
   const [chatPinned, setChatPinned]               = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen]       = useState(false);
   const [auditForm, setAuditForm]                 = useState({ name:"", email:"", website:"", businessType:"" });
-  const [auditSubmitted, setAuditSubmitted]       = useState(false);
+  const [auditStatus, setAuditStatus] = useState<"idle" | "sending" | "submitted" | "error">("idle");
 
   // chat handlers
   const handleChatMouseEnter = () => {
@@ -936,12 +937,12 @@ const Index = () => {
               </div>
             </div>
             <div ref={addRef as any} className="bloom-in rounded-3xl border border-border/40 bg-white p-8 shadow-soft lg:p-10">
-              {auditSubmitted ? (
+              {auditStatus === "submitted" ? (
                 <div className="flex flex-col items-center justify-center gap-5 py-16 text-center">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-orange-500 shadow-sm">
                     <Check className="h-7 w-7 text-white" />
                   </div>
-                  <h3 className="font-brand text-2xl font-extrabold text-foreground">Audit request received.</h3>
+                  <h3 className="font-brand text-2xl font-extrabold text-foreground">Audit request submitted.</h3>
                   <p className="text-muted-foreground max-w-xs">I'll personally review your site and send the audit within 48 hours.</p>
                 </div>
               ) : (
@@ -956,7 +957,7 @@ const Index = () => {
                     ].map(f => (
                       <div key={f.key}>
                         <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-foreground mb-2">{f.label}</label>
-                        <input type={f.type} placeholder={f.placeholder}
+                        <input disabled={auditStatus === "sending"} type={f.type} placeholder={f.placeholder}
                           value={auditForm[f.key as keyof typeof auditForm]}
                           onChange={e => setAuditForm(prev => ({ ...prev, [f.key]: e.target.value }))}
                           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all" />
@@ -964,7 +965,7 @@ const Index = () => {
                     ))}
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-foreground mb-2">Business Type</label>
-                      <select value={auditForm.businessType} onChange={e => setAuditForm(prev => ({ ...prev, businessType: e.target.value }))}
+                      <select disabled={auditStatus === "sending"} value={auditForm.businessType} onChange={e => setAuditForm(prev => ({ ...prev, businessType: e.target.value }))}
                         className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all">
                         <option value="" disabled>Select your business type</option>
                         <option value="ecommerce">E-Commerce / D2C Brand</option>
@@ -976,28 +977,30 @@ const Index = () => {
                       </select>
                     </div>
                     <Button variant="brand" size="lg" className="w-full rounded-xl mt-2"
-                      disabled={!auditForm.name || !auditForm.email}
+                      disabled={auditStatus === "sending" || !auditForm.name.trim() || !auditForm.email.trim()}
+                      aria-busy={auditStatus === "sending"}
                       onClick={async () => {
-                        if (!auditForm.name || !auditForm.email) return;
-                        try {
-                          await fetch("https://api.web3forms.com/submit", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                              access_key: "257216c8-72b2-4bf5-bedb-71ea5209108f",
-                              subject: `Free Audit Request — ${auditForm.name}`,
-                              from_name: auditForm.name,
-                              email: auditForm.email,
-                              website: auditForm.website || "Not provided",
-                              business_type: auditForm.businessType || "Not specified",
-                              to: "sachin@theingredientlist.co",
-                            }),
-                          });
-                        } catch (_) {}
-                        setAuditSubmitted(true);
+                        if (auditStatus === "sending" || !auditForm.name.trim() || !auditForm.email.trim()) return;
+                        setAuditStatus("sending");
+                        const accepted = await submitAuditRequest({
+                          access_key: "257216c8-72b2-4bf5-bedb-71ea5209108f",
+                          subject: `Free Audit Request — ${auditForm.name}`,
+                          from_name: auditForm.name,
+                          email: auditForm.email,
+                          website: auditForm.website || "Not provided",
+                          business_type: auditForm.businessType || "Not specified",
+                          to: "sachin@theingredientlist.co",
+                        });
+                        setAuditStatus(accepted ? "submitted" : "error");
                       }}>
-                      Request My Free Audit <Send className="ml-2 h-4 w-4" />
+                      {auditStatus === "sending" ? "Submitting…" : "Request My Free Audit"} <Send className="ml-2 h-4 w-4" />
                     </Button>
+                    {auditStatus === "error" && (
+                      <p role="alert" className="text-sm text-destructive">
+                        We couldn’t confirm your request. Your details are still here.
+                        Try again or email <a className="underline" href="mailto:sachin@theingredientlist.co">sachin@theingredientlist.co</a>.
+                      </p>
+                    )}
                   </div>
                 </>
               )}

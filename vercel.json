@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "review/threxa-audit-form-20261220": false } },
   "rewrites": [
     {
       "source": "/(.*)",
