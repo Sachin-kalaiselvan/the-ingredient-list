@@ -1,0 +1,13 @@
+# The Ingredient List
+
+Bengaluru, Karnataka, India. Founder Sachin Kalaiselvan. Website design and workflow automation. Contact sachin@theingredientlist.co.
+
+- [Services](https://www.theingredientlist.co/)
+- [Free consultation](https://www.theingredientlist.co/free-audit) — software implementation and pilots are paid.
+- [Smart Packaging Solutions website](https://www.theingredientlist.co/work/smart-packaging)
+
+## Threxa software
+
+- [Sales CRM](https://threxa.theingredientlist.co/crm) — enquiry ownership, pipeline and follow-ups.
+- [Manufacturing ERP](https://threxa.theingredientlist.co/erp) — sample corrugated box costing, inventory and production workflows.
+- [TallyPrime integration](https://threxa.theingredientlist.co/) — approved sales voucher pilot subject to testing.

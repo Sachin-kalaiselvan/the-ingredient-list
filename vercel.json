@@ -1,9 +1,25 @@
 {
-  "git": { "deploymentEnabled": { "review/threxa-audit-form-20261220": false } },
+  "git": {
+    "deploymentEnabled": {
+      "review/threxa-audit-form-20261220": false
+    }
+  },
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/free-audit",
+      "destination": "/free-audit/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/work/smart-packaging",
+      "destination": "/work/smart-packaging/index.html"
     }
   ]
 }
